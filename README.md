@@ -1,6 +1,8 @@
 # Abhi Ram — Portfolio
 
-A single-page portfolio built with **React + Vite + Tailwind CSS**, plus a small **Node/Express API** in `server/` that handles the contact form.
+A single-page, RPG-themed portfolio built with **React + Vite + Tailwind CSS + Framer Motion**, plus a small **Node/Express API** in `server/` that handles the contact form.
+
+Each section is a "level". Behind it, thousands of canvas particles form my GitHub avatar on the first screen, then morph into a shape for each chapter as you scroll: an anomaly chart, detection boxes, a regression fit, candlesticks, a skill tree and a portal. A game HUD shows the level and an XP bar that fills with scroll speed. Press and hold on the background (or hold **H**) to charge a particle spell; number keys jump between chapters. With *reduce motion* turned on, particles snap into place and nothing animates.
 
 ## Run locally
 
@@ -31,11 +33,21 @@ All content lives in `src/data/`. You shouldn't need to touch the components.
 
 | File | What's in it |
 | --- | --- |
-| `src/data/site.js` | Name, hero headline and intro, quick facts, nav links, contact links |
-| `src/data/projects.js` | `projects` (Selected work) and `hackathons`: title, kind, description, details, tags, GitHub link |
-| `src/data/skills.js` | Skill groups |
+| `src/data/site.js` | Name, player class, headline and intro, quick facts, contact links |
+| `src/data/projects.js` | `projects` and `hackathons`: title, kind, description, details, tags, GitHub link |
+| `src/data/skills.js` | Skill groups. The last group shows as "unlocking" in the skill tree |
 
-**Profile photo:** replace `public/profile.jpg` with your own photo. A portrait around 4:5 works best.
+Chapters are built from the data. A project with `quest: 'main'` gets its own chapter and particle `shape`
+(`ledger` or `detect`, defined in `src/fx/shapes.js`); other projects are grouped as side quests, and hackathons as boss raids.
+
+**Avatar particles:** the hero art is generated from an image. To use a different one:
+
+```bash
+pip install opencv-python numpy
+python scripts/make_avatar.py path/to/avatar.png   # writes src/fx/avatar.json
+```
+
+`public/profile.jpg` is only used as the link-preview image (`og:image`).
 
 ## Contact form API (`server/`)
 
@@ -84,10 +96,14 @@ The workflow sets `BASE_PATH=/<repo-name>/` so asset URLs resolve under that pat
 
 ```
 src/
-  components/   Navbar, Hero, Section (shared layout), ProjectList, Projects,
-                Activity (hackathons), Skills, Contact, Toast, Footer
+  App.jsx       Builds the chapters from the data, tracks the active one, number-key nav
+  components/   FxLayer (canvas + HUD), ChapterNav, Chapter (panel), Hero, Quest,
+                Skills, Contact (party invite form), Toast
+  fx/           engine.js (particle physics, hold-to-cast, HUD updates),
+                shapes.js (line-art shapes), avatar.json (avatar dot data)
   data/         site.js, projects.js, skills.js  ← edit these
-  index.css     Tailwind layers and color tokens (light + dark)
+  index.css     RPG theme: colour tokens and component styles
+scripts/        make_avatar.py (image → avatar.json)
 public/         favicon.svg, profile.jpg
 server/
   src/index.js     Express app: CORS, JSON parsing, routes, error handling

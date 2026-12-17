@@ -4,18 +4,12 @@ export const site = {
   name: 'Abhi Ram',
   initials: 'AR',
   location: 'Bengaluru, India',
-  photo: 'profile.jpg', // lives in /public — replace the file to change the photo
-  updated: 'October 2026', // bump this when you change something
+  updated: 'December 2026', // bump this when you change something
+  // The hero particles are drawn from my GitHub avatar, stored as dot data in src/fx/avatar.json (see README).
 };
 
-export const navLinks = [
-  { id: 'work', label: 'Work' },
-  { id: 'hackathons', label: 'Hackathons' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
-];
-
 export const hero = {
+  playerClass: 'ML Engineer',
   // The headline is split so the second half can be set in italic accent.
   headline: ['I build ML systems that work', 'outside the notebook.'],
   intro:

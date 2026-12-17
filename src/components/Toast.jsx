@@ -1,21 +1,18 @@
 import { useEffect } from 'react';
 
+// One toast slot for the whole page: form results and "achievement unlocked" spell casts.
 export default function Toast({ toast, onDismiss }) {
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(onDismiss, 5000);
+    const t = setTimeout(onDismiss, toast.type === 'achievement' ? 2800 : 5000);
     return () => clearTimeout(t);
   }, [toast, onDismiss]);
 
   return (
-    <div aria-live="polite" className="fixed bottom-6 left-1/2 z-[70] w-max max-w-[90vw] -translate-x-1/2">
+    <div aria-live="polite" className="toast-slot">
       {toast && (
-        <p
-          role="status"
-          className={`rounded-md px-4 py-2 text-[15px] shadow-lg ${
-            toast.type === 'error' ? 'bg-accent text-white' : 'bg-paper text-ink'
-          }`}
-        >
+        <p role="status" className={`toast toast-${toast.type}`}>
+          {toast.type === 'achievement' && <b>Achievement unlocked</b>}
           {toast.message}
         </p>
       )}

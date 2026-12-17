@@ -1,8 +1,18 @@
 # Abhi Ram — Portfolio
 
-A single-page, RPG-themed portfolio built with **React + Vite + Tailwind CSS + Framer Motion**, plus a small **Node/Express API** in `server/` that handles the contact form.
+A single-page portfolio set up as an **ML lab**, built with **React + Vite + Tailwind CSS + Framer Motion**, plus a small **Node/Express API** in `server/` that handles the contact form.
 
-Each section is a "level". Behind it, thousands of canvas particles form my GitHub avatar on the first screen, then morph into a shape for each chapter as you scroll: an anomaly chart, detection boxes, a regression fit, candlesticks, a skill tree and a portal. A game HUD shows the level and an XP bar that fills with scroll speed. Press and hold on the background (or hold **H**) to charge a particle spell; number keys jump between chapters. With *reduce motion* turned on, particles snap into place and nothing animates.
+Instead of describing each project, the site lets visitors run a small, working piece of it in the browser:
+
+| Project | Live demo |
+| --- | --- |
+| LedgerLine | Transactions stream in and an online z-score model flags unusual ones. Inject your own outlier. |
+| Multi-Object Detection | Drag a predicted box to see IoU change live, then run non-max suppression with an adjustable threshold. |
+| Crop Yield Prediction | Click to add data points and watch the least-squares fit and R² update. |
+| Movie Recommendations | Pick a film and see the nearest titles by cosine similarity. |
+| RL Trading Agent | Train a tabular Q-learning agent on synthetic prices and compare it with buy-and-hold. |
+
+The hero shows my GitHub avatar with detector-style bounding boxes drawn over it. Every demo is plain JavaScript on toy data (no ML libraries), code-split so each loads only when needed, usable by keyboard, and works with *reduce motion* turned on.
 
 ## Run locally
 
@@ -33,21 +43,14 @@ All content lives in `src/data/`. You shouldn't need to touch the components.
 
 | File | What's in it |
 | --- | --- |
-| `src/data/site.js` | Name, player class, headline and intro, quick facts, contact links |
-| `src/data/projects.js` | `projects` and `hackathons`: title, kind, description, details, tags, GitHub link |
-| `src/data/skills.js` | Skill groups. The last group shows as "unlocking" in the skill tree |
+| `src/data/site.js` | Name, avatar, headline and intro, quick facts, contact links |
+| `src/data/projects.js` | `projects` and `hackathons`: title, kind, description, details, tags, GitHub link, `demo` |
+| `src/data/skills.js` | Skill groups. The last group shows as "installing…" |
 
-Chapters are built from the data. A project with `quest: 'main'` gets its own chapter and particle `shape`
-(`ledger` or `detect`, defined in `src/fx/shapes.js`); other projects are grouped as side quests, and hackathons as boss raids.
+A project's optional `demo` key picks its live demo: `ledger`, `detector`, `regression`, `recs` or `rl`
+(components in `src/components/demos/`). Projects without one show only their write-up.
 
-**Avatar particles:** the hero art is generated from an image. To use a different one:
-
-```bash
-pip install opencv-python numpy
-python scripts/make_avatar.py path/to/avatar.png   # writes src/fx/avatar.json
-```
-
-`public/profile.jpg` is only used as the link-preview image (`og:image`).
+To change the hero photo, replace `public/avatar.jpg`. The bounding boxes are set by hand in `src/components/Hero.jsx` (`BOXES`, in % of the image), so move them if the new photo is framed differently.
 
 ## Contact form API (`server/`)
 
@@ -96,15 +99,13 @@ The workflow sets `BASE_PATH=/<repo-name>/` so asset URLs resolve under that pat
 
 ```
 src/
-  App.jsx       Builds the chapters from the data, tracks the active one, number-key nav
-  components/   FxLayer (canvas + HUD), ChapterNav, Chapter (panel), Hero, Quest,
-                Skills, Contact (party invite form), Toast
-  fx/           engine.js (particle physics, hold-to-cast, HUD updates),
-                shapes.js (line-art shapes), avatar.json (avatar dot data)
+  App.jsx       Page layout: nav, hero, lab, stack, contact, footer
+  components/   Nav, Hero (avatar + detection boxes), Lab (experiment cards),
+                Skills (requirements.txt), Contact (form + live request preview), Toast
+    demos/      LedgerDemo, DetectorDemo, RegressionDemo, RecsDemo, RlDemo, util.js
   data/         site.js, projects.js, skills.js  ← edit these
-  index.css     RPG theme: colour tokens and component styles
-scripts/        make_avatar.py (image → avatar.json)
-public/         favicon.svg, profile.jpg
+  index.css     Lab theme: colour tokens and component styles
+public/         favicon.svg, avatar.jpg
 server/
   src/index.js     Express app: CORS, JSON parsing, routes, error handling
   src/contact.js   POST /api/contact: honeypot, rate limit, validation

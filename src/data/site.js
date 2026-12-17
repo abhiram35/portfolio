@@ -5,11 +5,10 @@ export const site = {
   initials: 'AR',
   location: 'Bengaluru, India',
   updated: 'December 2026', // bump this when you change something
-  // The hero particles are drawn from my GitHub avatar, stored as dot data in src/fx/avatar.json (see README).
+  avatar: 'avatar.jpg', // my GitHub avatar, in /public
 };
 
 export const hero = {
-  playerClass: 'ML Engineer',
   // The headline is split so the second half can be set in italic accent.
   headline: ['I build ML systems that work', 'outside the notebook.'],
   intro:

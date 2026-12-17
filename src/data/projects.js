@@ -1,12 +1,11 @@
 // Projects and hackathon entries. `kind` is the small label above each title.
-// `quest: 'main'` gives a project its own chapter, with the particle `shape` it morphs into
-// (one of: ledger, detect). Side quests share one chapter, and so do hackathons (boss raids).
+// `demo` picks the small in-browser experiment shown with the project
+// (one of: ledger, detector, regression, recs, rl — see src/components/demos). Leave it out for no demo.
 
 export const projects = [
   {
     title: 'LedgerLine',
-    quest: 'main',
-    shape: 'ledger',
+    demo: 'ledger',
     kind: 'Full-stack · Online ML',
     description: 'An expense tracker that flags unusual transactions the moment they come in.',
     details:
@@ -16,9 +15,7 @@ export const projects = [
   },
   {
     title: 'Multi-Object Detection',
-    short: 'Detector', // label in the chapter nav
-    quest: 'main',
-    shape: 'detect',
+    demo: 'detector',
     kind: 'Computer vision',
     description: 'A single-stage object detector written from scratch in PyTorch.',
     details:
@@ -28,7 +25,7 @@ export const projects = [
   },
   {
     title: 'Crop Yield Prediction',
-    quest: 'side',
+    demo: 'regression',
     kind: 'Regression',
     description: 'Predicting crop yield from agricultural features with linear regression.',
     details: 'The full loop on a small problem: data cleaning, feature preparation, training and evaluation.',
@@ -37,7 +34,7 @@ export const projects = [
   },
   {
     title: 'Movie Recommendations',
-    quest: 'side',
+    demo: 'recs',
     kind: 'Recommender system',
     description: 'A content-based recommender that finds movies similar to the one you liked.',
     details: 'Movie metadata is cleaned with pandas, vectorised with scikit-learn, and titles are ranked by cosine similarity.',
@@ -49,6 +46,7 @@ export const projects = [
 export const hackathons = [
   {
     title: 'RL Trading Agent',
+    demo: 'rl',
     kind: 'KSSEM Hackathon',
     description: 'A reinforcement-learning agent that trades on technical indicators.',
     details:

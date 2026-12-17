@@ -1,11 +1,12 @@
 /** @type {import('tailwindcss').Config} */
-// Most styling lives in src/index.css as RPG-theme components; Tailwind supplies the reset and utilities.
+// Most styling lives in src/index.css as lab-theme components; Tailwind supplies the reset and utilities.
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Chakra Petch"', 'system-ui', 'sans-serif'],
+        display: ['Sora', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
     },

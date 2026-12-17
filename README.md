@@ -50,7 +50,7 @@ All content lives in `src/data/`. You shouldn't need to touch the components.
 A project's optional `demo` key picks its live demo: `ledger`, `detector`, `regression`, `recs` or `rl`
 (components in `src/components/demos/`). Projects without one show only their write-up.
 
-To change the hero photo, replace `public/avatar.jpg`. The bounding boxes are set by hand in `src/components/Hero.jsx` (`BOXES`, in % of the image), so move them if the new photo is framed differently.
+To change the hero photo, replace `public/avatar.jpg`. The bounding boxes are set by hand in `src/components/Hero.jsx` (`DETECTIONS`, in % of the image), so move them if the new photo is framed differently.
 
 ## Contact form API (`server/`)
 

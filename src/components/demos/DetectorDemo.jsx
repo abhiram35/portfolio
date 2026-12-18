@@ -32,20 +32,27 @@ function IouPlay() {
   const svgRef = useRef(null);
   const drag = useRef(null);
   const [pred, setPred] = useState({ x: 120, y: 70, w: 110, h: 90 });
-  const v = iou(pred, GT);
+  // Round before comparing so the verdict always agrees with the two-decimal number shown.
+  const v = Math.round(iou(pred, GT) * 100) / 100;
   const match = v >= 0.5;
 
   const move = (dx, dy) => setPred((p) => ({ ...p, x: clamp(p.x + dx, 0, 300 - p.w), y: clamp(p.y + dy, 0, 160 - p.h) }));
   const onDown = (e) => {
     const p = svgPoint(svgRef.current, e);
     drag.current = { ox: p.x - pred.x, oy: p.y - pred.y };
-    e.currentTarget.setPointerCapture(e.pointerId);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
   };
   const onMove = (e) => {
-    if (!drag.current) return;
+    const d = drag.current;
+    if (!d) return;
     const p = svgPoint(svgRef.current, e);
-    setPred((b) => ({ ...b, x: clamp(p.x - drag.current.ox, 0, 300 - b.w), y: clamp(p.y - drag.current.oy, 0, 160 - b.h) }));
+    // Read the drag offset now, not inside the updater: React can run the updater after
+    // pointerup has already cleared drag.current.
+    const nx = p.x - d.ox;
+    const ny = p.y - d.oy;
+    setPred((b) => ({ ...b, x: clamp(nx, 0, 300 - b.w), y: clamp(ny, 0, 160 - b.h) }));
   };
+  const endDrag = () => (drag.current = null);
   const onKey = (e) => {
     const step = e.shiftKey ? 10 : 3;
     const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
@@ -65,7 +72,9 @@ function IouPlay() {
           className="draggable"
           onPointerDown={onDown}
           onPointerMove={onMove}
-          onPointerUp={() => (drag.current = null)}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onLostPointerCapture={endDrag}
           onKeyDown={onKey}
         >
           <rect {...R(pred)} className={match ? 'pred pred-ok' : 'pred'} />

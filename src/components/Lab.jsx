@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { Component, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { hackathons, projects } from '../data/projects.js';
@@ -10,6 +10,28 @@ const DEMOS = {
   recs: lazy(() => import('./demos/RecsDemo.jsx')),
   rl: lazy(() => import('./demos/RlDemo.jsx')),
 };
+
+// If a demo throws, show a small reset panel in its place instead of blanking the whole page.
+class DemoBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(err) {
+    console.error('Demo crashed:', err);
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="demo demo-loading mono" role="alert">
+        <p>This demo hit an error.</p>
+        <button type="button" className="btn btn-sm" onClick={() => this.setState({ failed: false })}>
+          Restart demo
+        </button>
+      </div>
+    );
+  }
+}
 
 function Experiment({ item, index, group }) {
   const Demo = item.demo && DEMOS[item.demo];
@@ -47,9 +69,11 @@ function Experiment({ item, index, group }) {
           <div className="demo-head mono" aria-hidden="true">
             <span className="live">● live</span> runs in your browser
           </div>
-          <Suspense fallback={<div className="demo demo-loading mono">loading demo…</div>}>
-            <Demo />
-          </Suspense>
+          <DemoBoundary>
+            <Suspense fallback={<div className="demo demo-loading mono">loading demo…</div>}>
+              <Demo />
+            </Suspense>
+          </DemoBoundary>
         </div>
       )}
     </motion.article>

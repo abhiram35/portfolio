@@ -930,6 +930,28 @@
     grid-template-columns: minmax(0, 1fr) 60px auto;
   }
 }
+/* Large monitors: scale the whole page up (like browser zoom) so it fills the screen
+   instead of sitting in a narrow column with wide empty margins. Laptops are unchanged. */
+@media (min-width: 1600px) {
+  html {
+    zoom: 1.1;
+  }
+}
+@media (min-width: 1800px) {
+  html {
+    zoom: 1.25;
+  }
+}
+@media (min-width: 2200px) {
+  html {
+    zoom: 1.45;
+  }
+}
+@media (min-width: 2800px) {
+  html {
+    zoom: 1.8;
+  }
+}
 /* Small phones (iPhone SE, older Androids): keep the nav inside 320px. */
 @media (max-width: 400px) {
   .nav-inner {

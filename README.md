@@ -11,6 +11,7 @@ Instead of describing each project, the site lets visitors run a small, working 
 | Crop Yield Prediction | Click to add data points and watch the least-squares fit and R² update. |
 | Movie Recommendations | Pick a film and see the nearest titles by cosine similarity. |
 | RL Trading Agent | Train a tabular Q-learning agent on synthetic prices and compare it with buy-and-hold. |
+| Return Fraud Detector | Drag the routing threshold and watch recall, precision and expected loss change; jump to the cheapest one. |
 
 The hero shows my GitHub avatar with detector-style bounding boxes drawn over it. Every demo is plain JavaScript on toy data (no ML libraries), code-split so each loads only when needed, usable by keyboard, and works with *reduce motion* turned on.
 
@@ -47,8 +48,10 @@ All content lives in `src/data/`. You shouldn't need to touch the components.
 | `src/data/projects.js` | `projects` and `hackathons`: title, kind, description, details, tags, GitHub link, `demo` |
 | `src/data/skills.js` | Skill groups. The last group shows as "installing…" |
 
-A project's optional `demo` key picks its live demo: `ledger`, `detector`, `regression`, `recs` or `rl`
+A project's optional `demo` key picks its live demo: `ledger`, `detector`, `regression`, `recs`, `rl` or `fraud`
 (components in `src/components/demos/`). Projects without one show only their write-up.
+
+`public/og.jpg` is the 1200×630 link-preview image used by LinkedIn, WhatsApp and X. The preview tags in `index.html` use the full site URL, so update them if the site moves.
 
 To change the hero photo, replace `public/avatar.jpg`. The bounding boxes are set by hand in `src/components/Hero.jsx` (`DETECTIONS`, in % of the image), so move them if the new photo is framed differently.
 
@@ -102,7 +105,7 @@ src/
   App.jsx       Page layout: nav, hero, lab, stack, contact, footer
   components/   Nav, Hero (avatar + detection boxes), Lab (experiment cards),
                 Skills (requirements.txt), Contact (form + live request preview), Toast
-    demos/      LedgerDemo, DetectorDemo, RegressionDemo, RecsDemo, RlDemo, util.js
+    demos/      LedgerDemo, DetectorDemo, RegressionDemo, RecsDemo, RlDemo, FraudDemo, util.js
   data/         site.js, projects.js, skills.js  ← edit these
   index.css     Lab theme: colour tokens and component styles
 public/         favicon.svg, avatar.jpg

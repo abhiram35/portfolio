@@ -12,7 +12,7 @@ export const hero = {
   // The headline is split so the second half can be set in italic accent.
   headline: ['I build ML systems that work', 'outside the notebook.'],
   intro:
-    "Final-year AI & Data Science student at VTU, Bengaluru. I've written an object detector from scratch, shipped a full-stack app that flags anomalies in real time, and trained an RL trading agent at a hackathon. Right now I'm going deeper on PyTorch and agentic AI.",
+    "Final-year AI & Data Science student at VTU, Bengaluru. I've written an object detector from scratch, shipped a full-stack app that flags anomalies in real time, trained an RL trading agent, and built a fraud detector with an LLM reviewer at hackathons. Right now I'm going deeper on PyTorch and agentic AI.",
   available: 'Open to ML/AI roles and internships',
 };
 

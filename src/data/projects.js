@@ -1,6 +1,6 @@
 // Projects and hackathon entries. `kind` is the small label above each title.
 // `demo` picks the small in-browser experiment shown with the project
-// (one of: ledger, detector, regression, recs, rl — see src/components/demos). Leave it out for no demo.
+// (one of: ledger, detector, regression, recs, rl, fraud — see src/components/demos). Leave it out for no demo.
 
 export const projects = [
   {
@@ -55,10 +55,13 @@ export const hackathons = [
     github: 'https://github.com/abhiram35/hackathon26',
   },
   {
-    title: 'Razorpay Buildathon',
+    title: 'Return Fraud Detector',
+    demo: 'fraud',
     kind: 'Razorpay Buildathon',
-    description: 'What I built during the Razorpay Buildathon.',
-    tags: [],
+    description: 'Scores every e-commerce return for fraud risk and routes the risky ones to an LLM agent for review.',
+    details:
+      'A Random Forest catches 97.5% of fraud on held-out data. Instead of tuning for accuracy, the routing threshold is chosen to minimise expected money lost, which cut losses by 87.6% against approving everything. Flagged returns go to a Claude-based verifier that either clears them with logged reasoning or escalates to a human, and every decision lands in an audit log. Served with FastAPI and a live dashboard.',
+    tags: ['scikit-learn', 'pandas', 'FastAPI', 'Claude API', 'SQLite'],
     github: 'https://github.com/abhiram35/razorpay',
   },
 ];

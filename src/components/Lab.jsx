@@ -9,6 +9,7 @@ const DEMOS = {
   regression: lazy(() => import('./demos/RegressionDemo.jsx')),
   recs: lazy(() => import('./demos/RecsDemo.jsx')),
   rl: lazy(() => import('./demos/RlDemo.jsx')),
+  fraud: lazy(() => import('./demos/FraudDemo.jsx')),
 };
 
 // If a demo throws, show a small reset panel in its place instead of blanking the whole page.

@@ -51,6 +51,8 @@ All content lives in `src/data/`. You shouldn't need to touch the components.
 A project's optional `demo` key picks its live demo: `ledger`, `detector`, `regression`, `recs`, `rl` or `fraud`
 (components in `src/components/demos/`). Projects without one show only their write-up.
 
+`rank` sets the order in the lab (1 is shown first, across projects and hackathons), and `results` adds headline-number tiles to a card. Only put measured results there, with what they were measured on.
+
 `public/og.jpg` is the 1200×630 link-preview image used by LinkedIn, WhatsApp and X. The preview tags in `index.html` use the full site URL, so update them if the site moves.
 
 To change the hero photo, replace `public/avatar.jpg`. The bounding boxes are set by hand in `src/components/Hero.jsx` (`DETECTIONS`, in % of the image), so move them if the new photo is framed differently.

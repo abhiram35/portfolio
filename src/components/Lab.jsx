@@ -34,11 +34,14 @@ class DemoBoundary extends Component {
   }
 }
 
+const slug = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
 function Experiment({ item, index, group }) {
   const Demo = item.demo && DEMOS[item.demo];
   const num = String(index + 1).padStart(2, '0');
   return (
     <motion.article
+      id={slug(item.title)}
       className={`exp${Demo ? '' : ' exp-plain'}`}
       aria-labelledby={`exp-${num}`}
       initial={{ opacity: 0, y: 24 }}
@@ -52,6 +55,19 @@ function Experiment({ item, index, group }) {
         </p>
         <h3 id={`exp-${num}`} className="exp-title">{item.title}</h3>
         <p className="exp-desc">{item.description}</p>
+        {item.results?.length > 0 && (
+          <dl className="results">
+            {item.results.map((r) => (
+              <div key={r.label}>
+                <dt className="sr-only">{r.label}</dt>
+                <dd>
+                  <span className="result-value">{r.value}</span>
+                  <span className="result-label" aria-hidden="true">{r.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {item.details && <p className="exp-details">{item.details}</p>}
         {item.tags?.length > 0 && (
           <ul className="tags" aria-label="Built with">
@@ -82,10 +98,11 @@ function Experiment({ item, index, group }) {
 }
 
 export default function Lab() {
+  // One list across projects and hackathons, strongest first (see `rank` in data/projects.js).
   const all = [
     ...projects.map((p) => ({ item: p, group: 'project' })),
     ...hackathons.map((h) => ({ item: h, group: 'hackathon' })),
-  ];
+  ].sort((a, b) => (a.item.rank ?? 99) - (b.item.rank ?? 99));
   return (
     <section id="lab" aria-labelledby="lab-title" className="wrap section">
       <header className="section-head">
@@ -95,6 +112,17 @@ export default function Lab() {
           Each experiment below is a small, working piece of the real project, rebuilt to run in your browser. Poke at it,
           then read how the full version is built.
         </p>
+        <nav aria-label="Jump to a project">
+          <ol className="jump mono">
+            {all.map(({ item }, i) => (
+              <li key={item.title}>
+                <a href={`#${slug(item.title)}`}>
+                  <span className="jump-num">{String(i + 1).padStart(2, '0')}</span> {item.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </header>
       <div className="exps">
         {all.map(({ item, group }, i) => (

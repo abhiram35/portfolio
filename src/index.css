@@ -404,6 +404,61 @@
     margin: 0 0 10px;
     font-size: 17px;
   }
+  .results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 16px;
+  }
+  .results dd {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--mint);
+    border-radius: 8px;
+    background: var(--panel-2);
+  }
+  .result-value {
+    font: 700 24px/1.1 'Chakra Petch', sans-serif;
+    color: var(--mint);
+  }
+  .result-label {
+    max-width: 22ch;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--mute);
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+  }
+  .jump a {
+    display: block;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--body);
+    text-decoration: none;
+  }
+  .jump a:hover,
+  .jump a:focus-visible {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+  .jump-num {
+    color: var(--amber);
+  }
+  .exp {
+    scroll-margin-top: 76px;
+  }
   .exp-details {
     margin: 0 0 16px;
     font-size: 15px;
@@ -512,6 +567,18 @@
   }
   .bar-bad {
     fill: var(--red);
+  }
+  .grid {
+    stroke: var(--line);
+    stroke-width: 0.6;
+    stroke-dasharray: 2 3;
+  }
+  .flag-line {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 1.1;
+    stroke-dasharray: 4 3;
+    opacity: 0.75;
   }
   .gt {
     fill: rgba(110, 231, 183, 0.08);

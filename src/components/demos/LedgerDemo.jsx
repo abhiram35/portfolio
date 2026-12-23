@@ -8,6 +8,12 @@ const WINDOW = 36;
 const ALPHA = 0.06; // how fast the running stats adapt
 const THRESHOLD = 3.5; // flag when |z| is above this
 const WARMUP = 8;
+// Log-scale y axis: spending is skewed, so ₹300 and ₹8,000 both stay readable.
+const LMIN = Math.log(20), LMAX = Math.log(12000);
+const X0 = 26; // left margin for the ₹ tick labels
+const Y0 = 140, YH = 128;
+const yOf = (v) => Y0 - Math.min(1, Math.max(0, (Math.log(v) - LMIN) / (LMAX - LMIN))) * YH;
+const TICKS = [[100, '₹100'], [1000, '₹1k'], [10000, '₹10k']];
 
 function makeScorer() {
   let n = 0, mean = 0, varr = 0;
@@ -16,6 +22,8 @@ function makeScorer() {
     const std = Math.sqrt(varr) || 1;
     const z = n < WARMUP ? 0 : (x - mean) / std;
     const flagged = n >= WARMUP && Math.abs(z) > THRESHOLD;
+    // The amount above which this transaction would have been flagged (the model's current boundary).
+    const upper = n >= WARMUP ? Math.exp(mean + THRESHOLD * std) : null;
     // Learn from normal-looking transactions only, so a fraud spike doesn't teach the model it's normal.
     if (!flagged) {
       n++;
@@ -24,7 +32,7 @@ function makeScorer() {
       mean += a * d;
       varr = (1 - a) * (varr + a * d * d);
     }
-    return { z, flagged, mean: Math.exp(mean), std };
+    return { z, flagged, upper, mean: Math.exp(mean), std };
   };
 }
 
@@ -48,8 +56,8 @@ export default function LedgerDemo() {
   }, []);
 
   useEffect(() => {
-    // Seed a few normal transactions so the chart isn't empty.
-    for (let i = 0; i < 14; i++) push(false);
+    // Fill the window with normal transactions so the chart starts full.
+    for (let i = 0; i < WINDOW; i++) push(false);
   }, [push]);
 
   useEffect(() => {
@@ -58,27 +66,38 @@ export default function LedgerDemo() {
     return () => clearInterval(t);
   }, [visible, reduce, push]);
 
-  const max = Math.max(1500, ...txs.map((t) => t.amount));
-  const bw = 300 / WINDOW;
+  const bw = (300 - X0) / WINDOW;
   const last = txs[txs.length - 1];
+  const bound = txs.map((t, i) => (t.upper ? `${X0 + i * bw},${yOf(t.upper).toFixed(1)} ${X0 + (i + 1) * bw},${yOf(t.upper).toFixed(1)}` : '')).join(' ').trim();
+  const firstBound = txs.findIndex((t) => t.upper);
 
   return (
     <div ref={ref} className="demo">
       <svg viewBox="0 0 300 150" className="demo-plot" role="img" aria-label={`Recent transactions; ${flags} flagged as unusual`}>
-        <line x1="0" x2="300" y1="140" y2="140" className="axis" />
+        {TICKS.map(([v, label]) => (
+          <g key={v}>
+            <line x1={X0} x2="300" y1={yOf(v)} y2={yOf(v)} className="grid" />
+            <text x="0" y={yOf(v) + 3} className="plot-label">{label}</text>
+          </g>
+        ))}
+        <line x1={X0} x2="300" y1={Y0} y2={Y0} className="axis" />
         {txs.map((t, i) => {
-          const h = Math.max(2, (t.amount / max) * 125);
+          const top = yOf(t.amount);
           return (
             <g key={t.id}>
-              <rect x={i * bw + 1} y={140 - h} width={bw - 2} height={h} rx="1.5" className={t.flagged ? 'bar-bad' : 'bar'} />
+              <rect x={X0 + i * bw + 1} y={top} width={bw - 2} height={Math.max(2, Y0 - top)} rx="1.5" className={t.flagged ? 'bar-bad' : 'bar'} />
               {t.flagged && (
-                <text x={Math.min(i * bw + bw / 2, 262)} y={Math.max(140 - h - 5, 10)} className="plot-label bad" textAnchor="middle">
+                <text x={Math.min(X0 + i * bw + bw / 2, 262)} y={Math.max(top - 5, 10)} className="plot-label bad" textAnchor="middle">
                   ₹{Math.round(t.amount).toLocaleString('en-IN')} z={t.z.toFixed(1)}
                 </text>
               )}
             </g>
           );
         })}
+        {bound && <polyline points={bound} className="flag-line" />}
+        {firstBound >= 0 && (
+          <text x={X0 + firstBound * bw + 2} y={yOf(txs[firstBound].upper) - 4} className="plot-label bad">flag line</text>
+        )}
       </svg>
       <div className="readout mono" aria-live="polite">
         <span>avg ₹{Math.round(stats.mean).toLocaleString('en-IN')}</span>
@@ -95,8 +114,8 @@ export default function LedgerDemo() {
         </button>
       </div>
       <p className="demo-note">
-        Running mean and variance on log-amounts, updated per transaction; flags at |z| &gt; {THRESHOLD}. A simplified
-        stand-in for the river model LedgerLine uses.
+        Running mean and variance on log-amounts, updated per transaction. The dashed line is the model's live
+        boundary (|z| = {THRESHOLD}); bars above it get flagged. A simplified stand-in for the river model LedgerLine uses.
       </p>
     </div>
   );

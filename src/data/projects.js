@@ -14,7 +14,8 @@ export const projects = [
     details:
       'Each transaction is scored by an online anomaly-detection model built with river, so it keeps learning from new data instead of being retrained in batches. FastAPI and SQLAlchemy 2.0 on the back end, React on the front, all running under Docker Compose and deployed through GitHub Actions.',
     tags: ['FastAPI', 'React', 'SQLAlchemy 2.0', 'river', 'Docker Compose', 'GitHub Actions'],
-    github: 'https://github.com/abhiram35/Ledgerline',
+    // Source link hidden until the code is pushed (the repo is empty). Then add back:
+    // github: 'https://github.com/abhiram35/Ledgerline',
   },
   {
     title: 'Multi-Object Detection',
